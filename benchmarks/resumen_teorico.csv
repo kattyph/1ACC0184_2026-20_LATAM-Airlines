@@ -1,0 +1,15 @@
+area,algoritmo,complejidad,tamanos,ns_por_op_min,ns_por_op_max,cociente_max_min,lectura
+Grafos,BFS,V + E,100 1000 3133,234.427,401.028,1.71,aprox. constante
+Grafos,DFS,V + E,100 1000 3133,501.385,607.85,1.21,aprox. constante
+Grafos,Dijkstra,(V + E)·log₂V,100 1000 3133,53.01,100.704,1.9,aprox. constante
+Grafos,Tarjan (SCC),V + E,100 1000 3133,713.199,1027.919,1.44,aprox. constante
+Grafos,UFDS,V + E (α ≈ constante),100 1000 3133,1606.441,1756.438,1.09,aprox. constante
+Grafos,Kruskal,E'·log₂E',100 1000 3133,225.504,336.637,1.49,aprox. constante
+Grafos,Prim,E'·log₂E',100 1000 3133,264.851,307.051,1.16,aprox. constante
+Grafos,DP multicriterio (K=7),K·(V + E),100 1000 3133,108.451,172.744,1.59,aprox. constante
+Grafos,Floyd-Warshall,V³,100 306,79.281,91.438,1.15,aprox. constante
+Grafos,Divide y vencerás (consulta),(V + E)·log₂V peor caso,100 1000 3133,33.851,70.579,2.08,aprox. constante
+TSP,Backtracking,n! (peor caso),8 9,156.249,235.184,1.51,decrece con n: la poda evita gran parte del árbol (n! es el peor caso)
+TSP,Fuerza bruta,n!,8 9,414.239,439.459,1.06,aprox. constante
+TSP,Held-Karp,n²·2ⁿ,8 9 10 11 12 13 14 15 16,91.823,118.163,1.29,aprox. constante
+TSP,Heurística,n³ (por pasada de 2-opt),8 9 10 11 12 13 14 15 16,351.02,731.437,2.08,aprox. constante

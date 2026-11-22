@@ -1,0 +1,5 @@
+subgrafo,V,E,regiones,nodos_enlace,aristas_enlace,atajos_podados,preproceso_ms,pares,consulta_ms,dijkstra_ms,nodos_dc,nodos_dijkstra,relajaciones_dc,relajaciones_dijkstra,exactos
+BFS-10,10,35,2,2,2,0,0.34,40,0.0539,0.0223,6.7,6.7,21.8,21.8,40/40
+BFS-100,100,970,4,36,642,348,26.45,40,0.5017,0.3275,50.8,52.4,448.6,456.8,40/40
+BFS-1000,1000,20222,6,339,11927,16441,1348.75,40,7.1594,5.1416,410.3,462.7,8240.9,9106.9,40/40
+Red completa,3133,35049,6,552,16081,51726,3983.04,40,17.75,15.5702,1179.1,1675.2,16653.7,20757.6,40/40

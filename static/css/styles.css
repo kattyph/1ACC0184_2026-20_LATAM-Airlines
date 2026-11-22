@@ -1,0 +1,228 @@
+/*
+ * styles.css - Estilos de la interfaz.
+ *
+ * Colores, tarjetas, pestañas, paneles de control, tablas, chips, alertas,
+ * leyendas y mapas.
+ */
+
+/* ---------- Variables de color (interfaz y líneas del mapa) ---------- */
+:root {
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --primary-blue: #0d6efd;
+    --primary-purple: #6f42c1;
+    --border-color: #dee2e6;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    /* Colores de las líneas en el mapa */
+    --color-bfs: #0d6efd;
+    --color-dijkstra: #fd7e14;
+    --color-original: #8a8f98;
+    --color-optimizada: #2ecc71;
+    --color-alerta: #dc3545;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    padding: 20px;
+}
+
+/* ---------- Encabezado ---------- */
+.top-bar { max-width: 1280px; margin: 0 auto 16px; }
+.app-title { font-size: 1.6rem; font-weight: 700; }
+.app-title i { color: var(--primary-blue); }
+
+.container { max-width: 1280px; margin: 0 auto; }
+
+/* ---------- Pestañas ---------- */
+.tabs-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #e9ecef;
+    padding: 6px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+}
+.tab {
+    flex: 1;
+    min-width: 130px;
+    border: none;
+    background: transparent;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.tab.active { background: white; color: var(--text-primary); box-shadow: var(--shadow-sm); }
+.tab-content { display: none; }
+.tab-content.active-content { display: block; animation: aparecer 0.25s ease; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+.section-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 4px; }
+.section-subtitle { color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem; }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 12px 0 8px; }
+
+/* ---------- Tarjetas ---------- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stat-card { display: flex; align-items: center; gap: 16px; }
+.icon-box {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+}
+.blue-light { background: #e7f1ff; color: var(--primary-blue); }
+.purple-light { background: #f3e8ff; color: var(--primary-purple); }
+.gray-light { background: #e9ecef; color: #495057; }
+.teal-light { background: #e0f7fa; color: #00838f; }
+.stat-info { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.9rem; font-weight: 600; }
+.stat-value { font-size: 1.7rem; font-weight: 700; margin: 4px 0; }
+.stat-desc { font-size: 0.85rem; color: var(--text-secondary); }
+.text-blue { color: var(--primary-blue); }
+.text-purple { color: var(--primary-purple); }
+.text-green { color: #1e9e57 !important; }
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.detail-card .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.detail-card .card-header h3 { margin: 0; }
+.detail-card ul { padding-left: 20px; line-height: 1.8; font-size: 0.92rem; }
+
+/* ---------- Paneles de control + mapa ---------- */
+.select-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.control-panel { display: flex; flex-direction: column; gap: 8px; }
+.control-panel h3:first-child { margin-top: 0; }
+.control-panel label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+.custom-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+.custom-select:disabled { background: #f1f3f5; color: var(--text-secondary); }
+.custom-select.corto { width: 80px; }
+.fila { display: flex; gap: 8px; align-items: center; }
+.button-group { display: flex; gap: 8px; margin-top: 6px; }
+.full-width { flex: 1; }
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:disabled { opacity: 0.6; cursor: progress; }
+.btn-icon {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+.btn-link { background: none; border: none; color: var(--primary-blue); cursor: pointer; font: inherit; }
+.helper-text { font-size: 0.82rem; color: var(--text-secondary); }
+
+.mapa-card { padding: 8px; }
+.mapa { width: 100%; height: 480px; border-radius: 8px; }
+
+/* ---------- Leyenda del mapa ---------- */
+.leyenda { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; margin-top: 6px; }
+.leyenda .linea { display: inline-block; width: 26px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+/* ---------- Chips (lista del itinerario y caminos) ---------- */
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li {
+    background: #e7f1ff;
+    color: var(--primary-blue);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    display: flex; align-items: center; gap: 6px;
+}
+.chips li.origen { background: var(--primary-blue); color: white; }
+.chips li button { border: none; background: none; color: inherit; cursor: pointer; }
+.camino { font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; word-break: break-word; }
+
+/* ---------- Comparación lado a lado ---------- */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+}
+.metrica { background: #f8f9fa; border-radius: 8px; padding: 10px; }
+.metrica span { display: block; font-size: 0.78rem; color: var(--text-secondary); }
+.metrica strong { font-size: 1.15rem; }
+
+/* ---------- Tablas ---------- */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.tabla th, .tabla td { padding: 7px 10px; border-bottom: 1px solid var(--border-color); text-align: left; }
+.tabla th { background: #f1f3f5; font-weight: 600; }
+.tabla td.num, .tabla th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla tr.destacada td { background: #fff4e5; }
+
+/* ---------- Alertas y etiquetas ---------- */
+.alerta { border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; margin-top: 6px; }
+.alerta:empty { display: none; }
+.alerta-info { background: #e7f1ff; color: #084298; }
+.alerta-ok { background: #d1e7dd; color: #0f5132; }
+.alerta-aviso { background: #fff3cd; color: #664d03; }
+.alerta-error { background: #f8d7da; color: #842029; }
+.etiqueta { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; font-weight: 600; }
+.etiqueta-exacto { background: #d1e7dd; color: #0f5132; }
+.etiqueta-aprox { background: #fff3cd; color: #664d03; }
+
+.mt-4 { margin-top: 24px; }
+.bloque { margin-bottom: 20px; }
+.grafico-bench { max-width: 100%; border: 1px solid var(--border-color); border-radius: 8px; margin: 10px 0; }
+
+/* ---------- Pantallas angostas ---------- */
+@media (max-width: 900px) {
+    body { padding: 12px; }
+    .select-grid, .details-grid { grid-template-columns: 1fr; }
+    .mapa { height: 360px; }
+}

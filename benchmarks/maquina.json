@@ -1,0 +1,49 @@
+{
+  "fecha": "2026-11-21T20:52:17",
+  "sistema": "Windows-11-10.0.26200-SP0",
+  "procesador": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "nucleos_logicos": 16,
+  "python": "3.14.5",
+  "implementacion": "CPython",
+  "modo": "completo",
+  "duracion_s": 261.1,
+  "configuracion": {
+    "corridas": 7,
+    "corridas_fw": 3,
+    "tsp_n": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "semillas_tsp": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "corridas_tsp": 3,
+    "pares_dc": 40,
+    "pares_mc": 15,
+    "limites_mc": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "semilla_subgrafos": 2026
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!--
+    index.html - Interfaz única del aplicativo (una página con pestañas).
+
+    Ninguna cifra de la red está escrita aquí: todos los números se piden a /api/ y
+    static/js/app.js los coloca en los elementos marcados con data-resumen="...".
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación de vuelos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="top-bar">
+        <div>
+            <h1 class="app-title"><i class="fa-solid fa-plane-departure"></i> Planificación de vuelos</h1>
+            <p class="section-subtitle">Red aérea OpenFlights modelada como grafo dirigido y ponderado (distancia Haversine en km)</p>
+        </div>
+    </header>
+
+    <!-- Lista de sugerencias compartida por todos los buscadores de aeropuertos -->
+    <datalist id="sugerencias-aeropuertos"></datalist>
+
+    <div class="container">
+        <nav class="tabs-container">
+            <button class="tab active" data-tab="info"><i class="fa-solid fa-circle-info"></i> Información</button>
+            <button class="tab" data-tab="rutas"><i class="fa-solid fa-route"></i> Rutas</button>
+            <button class="tab" data-tab="itinerario"><i class="fa-solid fa-map-location-dot"></i> Itinerario</button>
+            <button class="tab" data-tab="red"><i class="fa-solid fa-diagram-project"></i> Red</button>
+            <button class="tab" data-tab="robustez"><i class="fa-solid fa-shield-halved"></i> Robustez</button>
+            <button class="tab" data-tab="benchmark"><i class="fa-solid fa-gauge-high"></i> Benchmark</button>
+        </nav>
+
+        <!-- ============================== INFORMACIÓN ============================== -->
+        <section id="info" class="tab-content active-content">
+            <h2 class="section-title">La red aérea</h2>
+            <p class="section-subtitle">Cifras calculadas en el servidor a partir del dataset limpio.</p>
+
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="icon-box purple-light"><i class="fa-solid fa-share-nodes"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Nodos (aeropuertos)</span>
+                        <h3 class="stat-value text-purple" data-resumen="nodos">…</h3>
+                        <span class="stat-desc"><span data-resumen="aeropuertos_con_salida">…</span> con vuelos de salida</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon-box blue-light"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Aristas dirigidas únicas</span>
+                        <h3 class="stat-value text-blue" data-resumen="aristas">…</h3>
+                        <span class="stat-desc"><span data-resumen="aristas_sin_inversa">…</span> sin ruta de vuelta</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon-box gray-light"><i class="fa-solid fa-percent"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Densidad</span>
+                        <h3 class="stat-value"><span data-resumen="densidad_pct">…</span> %</h3>
+                        <span class="stat-desc">de <span data-resumen="pares_posibles">…</span> pares posibles</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="icon-box teal-light"><i class="fa-solid fa-circle-nodes"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Componente gigante (SCC)</span>
+                        <h3 class="stat-value" data-resumen="scc_gigante">…</h3>
+                        <span class="stat-desc"><span data-resumen="num_scc">…</span> componentes fuertemente conexas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="card detail-card">
+                    <div class="card-header"><i class="fa-solid fa-broom"></i><h3>Limpieza del dataset</h3></div>
+                    <ul>
+                        <li>Fuente: base filtrada del grupo (OpenFlights): <strong data-resumen="reporte_limpieza.aeropuertos_leidos">…</strong> aeropuertos y <strong data-resumen="reporte_limpieza.filas_rutas_leidas">…</strong> filas de rutas.</li>
+                        <li>Solo tipo <em>airport</em>, IATA de 3 letras y zonas horarias America, Asia, Australia, Pacific, Europe y Africa.</li>
+                        <li>Rutas unificadas por par origen-destino: <strong data-resumen="reporte_limpieza.pares_unicos_con_autolazos">…</strong> pares.</li>
+                        <li>Autolazos eliminados: <strong data-resumen="reporte_limpieza.autolazos">…</strong>.</li>
+                        <li>Aeropuertos sin rutas eliminados: <strong data-resumen="reporte_limpieza.aeropuertos_aislados">…</strong>.</li>
+                        <li>Versión no dirigida: <strong data-resumen="conexiones_no_dirigidas">…</strong> conexiones en <strong data-resumen="grupos_ufds">…</strong> grupos (UFDS).</li>
+                        <li>Mediana de destinos directos: <strong data-resumen="mediana_destinos_directos">…</strong>. Hubs principales: <strong id="info-hubs">…</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="card detail-card">
+                    <div class="card-header"><i class="fa-solid fa-microchip"></i><h3>Técnicas implementadas</h3></div>
+                    <table class="tabla">
+                        <thead><tr><th>Técnica</th><th>Uso en el aplicativo</th><th>Complejidad</th></tr></thead>
+                        <tbody>
+                            <tr><td>BFS</td><td>Ruta con menos escalas; niveles desde un aeropuerto</td><td>O(V + E)</td></tr>
+                            <tr><td>DFS iterativo</td><td>Alcanzabilidad y detección de ciclos</td><td>O(V + E)</td></tr>
+                            <tr><td>Dijkstra (voraz)</td><td>Ruta de menor distancia; matriz de caminos mínimos</td><td>O((V + E) log V)</td></tr>
+                            <tr><td>Floyd-Warshall (PD)</td><td>Todos los pares en el subgrafo de Sudamérica</td><td>O(V³)</td></tr>
+                            <tr><td>DP multicriterio (PD)</td><td>Frente de Pareto escalas vs. km</td><td>O(K · (V + E))</td></tr>
+                            <tr><td>Backtracking con límite de escalas</td><td>Ruta más corta con ≤ L escalas (verificación)</td><td>O(Δ^(L+1)) peor caso</td></tr>
+                            <tr><td>Divide y vencerás</td><td>Ruta por regiones aéreas con aeropuertos de enlace</td><td>Preproceso Σ entradas·(V_R+E_R) log V_R</td></tr>
+                            <tr><td>Fuerza bruta</td><td>Itinerario multicidad (validación)</td><td>O(n · n!)</td></tr>
+                            <tr><td>Backtracking con poda</td><td>Itinerario multicidad (validación)</td><td>O(n · n!) peor caso</td></tr>
+                            <tr><td>Held-Karp (PD)</td><td>Itinerario multicidad exacto</td><td>O(n² · 2ⁿ)</td></tr>
+                            <tr><td>Vecino más cercano + 2-opt</td><td>Itinerario aproximado para n grande</td><td>O(n²) + O(n³) por pasada</td></tr>
+                            <tr><td>Tarjan / Kosaraju</td><td>Componentes fuertemente conexas</td><td>O(V + E)</td></tr>
+                            <tr><td>UFDS</td><td>Grupos conectados; ciclos en Kruskal</td><td>O(α(V)) por operación</td></tr>
+                            <tr><td>Kruskal / Prim</td><td>Bosque de expansión mínima</td><td>O(E log E)</td></tr>
+                            <tr><td>Robustez (BFS)</td><td>Escalas adicionales al retirar hubs</td><td>O(O · (V + E)) por experimento</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="helper-text">Topes de tamaño del itinerario: fuerza bruta <strong data-resumen="topes.fuerza_bruta">…</strong>, backtracking <strong data-resumen="topes.backtracking">…</strong> y Held-Karp <strong data-resumen="topes.held_karp">…</strong> aeropuertos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================= RUTAS ================================= -->
+        <section id="rutas" class="tab-content">
+            <h2 class="section-title">Menos escalas vs. menor distancia</h2>
+            <p class="section-subtitle">BFS minimiza el número de vuelos; Dijkstra minimiza los kilómetros; el frente de Pareto
+                (programación dinámica) muestra todas las opciones intermedias; la ruta por regiones (divide y vencerás) llega a la
+                misma distancia que Dijkstra resolviendo cada región por separado. Escalas = vuelos − 1.</p>
+            <div class="select-grid">
+                <div class="control-panel card">
+                    <label for="rutas-origen">Origen (IATA, ciudad o país)</label>
+                    <input id="rutas-origen" class="custom-select buscador" list="sugerencias-aeropuertos" placeholder="Ej.: LIM o Lima">
+                    <label for="rutas-destino">Destino</label>
+                    <input id="rutas-destino" class="custom-select buscador" list="sugerencias-aeropuertos" placeholder="Ej.: NRT o Tokyo">
+                    <button id="rutas-calcular" class="btn-primary"><i class="fa-solid fa-magnifying-glass-location"></i> Comparar BFS y Dijkstra</button>
+                    <h3>Otros métodos</h3>
+                    <div class="fila">
+                        <label for="rutas-max-escalas">Máx. escalas</label>
+                        <input id="rutas-max-escalas" type="number" class="custom-select corto" value="6" min="0">
+                        <button id="rutas-pareto" class="btn-primary full-width" title="Programación dinámica multicriterio"><i class="fa-solid fa-chart-line"></i> Frente de Pareto</button>
+                    </div>
+                    <button id="rutas-regiones" class="btn-primary" title="Divide y vencerás por regiones aéreas"><i class="fa-solid fa-earth-americas"></i> Ruta por regiones</button>
+                    <div id="rutas-mensaje"></div>
+                    <div class="leyenda" id="rutas-leyenda">
+                        <span><i class="linea" style="background:var(--color-bfs)"></i> Menos escalas (BFS)</span>
+                        <span><i class="linea" style="background:var(--color-dijkstra)"></i> Menor distancia (Dijkstra)</span>
+                    </div>
+                </div>
+                <div class="card mapa-card"><div id="mapa-rutas" class="mapa"></div></div>
+            </div>
+            <div class="compare-grid" id="rutas-resultados"></div>
+        </section>
+
+        <!-- =============================== ITINERARIO =============================== -->
+        <section id="itinerario" class="tab-content">
+            <h2 class="section-title">Itinerario multicidad</h2>
+            <p class="section-subtitle">Orden de visita con menor distancia total. El costo entre dos aeropuertos es su camino mínimo por la red (no la línea recta).</p>
+            <div class="select-grid">
+                <div class="control-panel card">
+                    <label for="itin-buscar">Agregar aeropuerto</label>
+                    <div class="fila">
+                        <input id="itin-buscar" class="custom-select buscador" list="sugerencias-aeropuertos" placeholder="IATA o ciudad">
+                        <button id="itin-agregar" class="btn-icon" title="Agregar"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <p class="helper-text">El primero de la lista es el origen.</p>
+                    <ul id="itin-lista" class="chips"></ul>
+
+                    <label for="itin-modo">Modo</label>
+                    <select id="itin-modo" class="custom-select">
+                        <option value="cerrado">Ciclo cerrado (vuelve al origen)</option>
+                        <option value="abierto">Ruta abierta</option>
+                    </select>
+                    <label for="itin-destino">Destino final (solo ruta abierta)</label>
+                    <select id="itin-destino" class="custom-select" disabled>
+                        <option value="">Sin destino fijo</option>
+                    </select>
+                    <label for="itin-algoritmo">Algoritmo</label>
+                    <select id="itin-algoritmo" class="custom-select">
+                        <option value="auto">Automático (Held-Karp o heurística)</option>
+                        <option value="held_karp">Held-Karp (exacto)</option>
+                        <option value="backtracking">Backtracking con poda (exacto)</option>
+                        <option value="fuerza_bruta">Fuerza bruta (exacto)</option>
+                        <option value="heuristica">Vecino más cercano + 2-opt (aproximado)</option>
+                    </select>
+                    <div id="itin-aviso" class="alerta alerta-info"></div>
+                    <div class="button-group">
+                        <button id="itin-optimizar" class="btn-primary full-width"><i class="fa-solid fa-wand-magic-sparkles"></i> Optimizar</button>
+                        <button id="itin-limpiar" class="btn-icon" title="Vaciar lista"><i class="fa-solid fa-rotate-right"></i></button>
+                    </div>
+                    <div id="itin-mensaje"></div>
+                    <div class="leyenda">
+                        <span><i class="linea" style="background:var(--color-original)"></i> Orden ingresado</span>
+                        <span><i class="linea" style="background:var(--color-optimizada)"></i> Orden optimizado</span>
+                    </div>
+                </div>
+                <div class="card mapa-card"><div id="mapa-itinerario" class="mapa"></div></div>
+            </div>
+            <div id="itin-resultados"></div>
+        </section>
+
+        <!-- ================================== RED ================================== -->
+        <section id="red" class="tab-content">
+            <h2 class="section-title">Estructura de la red</h2>
+            <p class="section-subtitle">Hubs por destinos directos, componentes fuertemente conexas (Tarjan) y bosque de expansión mínima (Kruskal).</p>
+            <div class="select-grid">
+                <div class="control-panel card">
+                    <h3>Hubs</h3>
+                    <div class="fila">
+                        <label for="red-k">Top</label>
+                        <input id="red-k" type="number" class="custom-select corto" value="10" min="1" max="100">
+                        <button id="red-hubs" class="btn-primary"><i class="fa-solid fa-star"></i> Ver hubs</button>
+                    </div>
+                    <h3>Componentes fuertemente conexas</h3>
+                    <button id="red-scc" class="btn-primary"><i class="fa-solid fa-circle-nodes"></i> Ver componentes</button>
+                    <h3>Bosque de expansión mínima</h3>
+                    <div class="fila">
+                        <select id="red-region" class="custom-select">
+                            <option value="sudamerica">Sudamérica</option>
+                            <option value="mundo">Red completa</option>
+                        </select>
+                        <button id="red-mst" class="btn-primary"><i class="fa-solid fa-sitemap"></i> Dibujar</button>
+                    </div>
+                    <div id="red-mensaje"></div>
+                </div>
+                <div class="card mapa-card"><div id="mapa-red" class="mapa"></div></div>
+            </div>
+            <div id="red-resultados"></div>
+        </section>
+
+        <!-- ================================ ROBUSTEZ ================================ -->
+        <section id="robustez" class="tab-content">
+            <h2 class="section-title">Dependencia de los hubs</h2>
+            <p class="section-subtitle">Se retiran los k hubs de mayor grado (o k aeropuertos al azar) y se recalculan las escalas con BFS sobre una muestra fija de pares.</p>
+            <div id="rob-info"></div>
+            <div id="rob-tablas"></div>
+
+            <h3 class="mt-4">Consulta puntual: ¿qué pasa con una ruta si falta un hub?</h3>
+            <div class="select-grid">
+                <div class="control-panel card">
+                    <label for="rob-origen">Origen</label>
+                    <input id="rob-origen" class="custom-select buscador" list="sugerencias-aeropuertos" placeholder="Ej.: MAD">
+                    <label for="rob-destino">Destino</label>
+                    <input id="rob-destino" class="custom-select buscador" list="sugerencias-aeropuertos" placeholder="Ej.: CUZ">
+                    <label for="rob-hub">Hub no disponible</label>
+                    <input id="rob-hub" class="custom-select buscador" list="sugerencias-aeropuertos" placeholder="Ej.: LIM">
+                    <button id="rob-consultar" class="btn-primary"><i class="fa-solid fa-plane-circle-xmark"></i> Consultar</button>
+                    <div id="rob-mensaje"></div>
+                    <div class="leyenda">
+                        <span><i class="linea" style="background:var(--color-bfs)"></i> Con el hub</span>
+                        <span><i class="linea" style="background:var(--color-alerta)"></i> Sin el hub</span>
+                    </div>
+                </div>
+                <div class="card mapa-card"><div id="mapa-robustez" class="mapa"></div></div>
+            </div>
+        </section>
+
+        <!-- ================================ BENCHMARK ================================ -->
+        <section id="benchmark" class="tab-content">
+            <h2 class="section-title">Benchmark</h2>
+            <p class="section-subtitle">Tiempo y memoria de los algoritmos medidos sobre subgrafos de distinto tamaño.</p>
+            <div id="bench-contenido"></div>
+        </section>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

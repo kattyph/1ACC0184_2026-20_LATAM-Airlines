@@ -1,0 +1,86 @@
+area,algoritmo,instancia,tamano,pico_kib
+Grafos,BFS,BFS-10,10,1.8
+Grafos,DFS,BFS-10,10,3.4
+Grafos,Dijkstra,BFS-10,10,2.2
+Grafos,Tarjan (SCC),BFS-10,10,4.1
+Grafos,UFDS,BFS-10,10,2.0
+Grafos,Kruskal,BFS-10,10,3.9
+Grafos,Prim,BFS-10,10,6.3
+Grafos,DP multicriterio (K=7),BFS-10,10,3.4
+Grafos,BFS,BFS-100,100,9.8
+Grafos,DFS,BFS-100,100,50.0
+Grafos,Dijkstra,BFS-100,100,26.4
+Grafos,Tarjan (SCC),BFS-100,100,27.8
+Grafos,UFDS,BFS-100,100,9.2
+Grafos,Kruskal,BFS-100,100,55.0
+Grafos,Prim,BFS-100,100,122.2
+Grafos,DP multicriterio (K=7),BFS-100,100,25.4
+Grafos,BFS,BFS-1000,1000,70.0
+Grafos,DFS,BFS-1000,1000,748.2
+Grafos,Dijkstra,BFS-1000,1000,148.2
+Grafos,Tarjan (SCC),BFS-1000,1000,218.6
+Grafos,UFDS,BFS-1000,1000,71.8
+Grafos,Kruskal,BFS-1000,1000,943.0
+Grafos,Prim,BFS-1000,1000,1978.1
+Grafos,DP multicriterio (K=7),BFS-1000,1000,270.6
+Grafos,BFS,Red completa,3133,268.2
+Grafos,DFS,Red completa,3133,1276.0
+Grafos,Dijkstra,Red completa,3133,503.0
+Grafos,Tarjan (SCC),Red completa,3133,734.9
+Grafos,UFDS,Red completa,3133,278.5
+Grafos,Kruskal,Red completa,3133,1881.7
+Grafos,Prim,Red completa,3133,3809.9
+Grafos,DP multicriterio (K=7),Red completa,3133,931.4
+Grafos,Floyd-Warshall,BFS-10,10,5.6
+Grafos,Floyd-Warshall,BFS-100,100,380.9
+Grafos,Floyd-Warshall,Sudamérica,306,3525.9
+Grafos,Divide y vencerás (consulta),BFS-10,10,3.1
+Grafos,Divide y vencerás (consulta),BFS-100,100,18.4
+Grafos,Divide y vencerás (consulta),BFS-1000,1000,36.4
+Grafos,Divide y vencerás (consulta),Red completa,3133,70.1
+TSP,Fuerza bruta,n=2,2,1.1
+TSP,Backtracking,n=2,2,2.0
+TSP,Held-Karp,n=2,2,1.2
+TSP,Heurística,n=2,2,1.1
+TSP,Fuerza bruta,n=3,3,1.2
+TSP,Backtracking,n=3,3,2.1
+TSP,Held-Karp,n=3,3,1.6
+TSP,Heurística,n=3,3,1.3
+TSP,Fuerza bruta,n=4,4,1.4
+TSP,Backtracking,n=4,4,2.4
+TSP,Held-Karp,n=4,4,2.5
+TSP,Heurística,n=4,4,1.4
+TSP,Fuerza bruta,n=5,5,1.4
+TSP,Backtracking,n=5,5,3.1
+TSP,Held-Karp,n=5,5,4.6
+TSP,Heurística,n=5,5,1.4
+TSP,Fuerza bruta,n=6,6,1.5
+TSP,Backtracking,n=6,6,4.2
+TSP,Held-Karp,n=6,6,9.3
+TSP,Heurística,n=6,6,1.9
+TSP,Fuerza bruta,n=7,7,1.6
+TSP,Backtracking,n=7,7,6.9
+TSP,Held-Karp,n=7,7,19.4
+TSP,Heurística,n=7,7,1.9
+TSP,Fuerza bruta,n=8,8,1.6
+TSP,Backtracking,n=8,8,6.9
+TSP,Held-Karp,n=8,8,41.4
+TSP,Heurística,n=8,8,1.9
+TSP,Fuerza bruta,n=9,9,1.8
+TSP,Backtracking,n=9,9,7.2
+TSP,Held-Karp,n=9,9,89.0
+TSP,Heurística,n=9,9,1.9
+TSP,Held-Karp,n=10,10,191.2
+TSP,Heurística,n=10,10,1.9
+TSP,Held-Karp,n=11,11,410.2
+TSP,Heurística,n=11,11,1.9
+TSP,Held-Karp,n=12,12,876.5
+TSP,Heurística,n=12,12,1.9
+TSP,Held-Karp,n=13,13,1857.4
+TSP,Heurística,n=13,13,1.9
+TSP,Held-Karp,n=14,14,3940.2
+TSP,Heurística,n=14,14,1.9
+TSP,Held-Karp,n=15,15,8331.7
+TSP,Heurística,n=15,15,1.9
+TSP,Held-Karp,n=16,16,17566.5
+TSP,Heurística,n=16,16,1.9

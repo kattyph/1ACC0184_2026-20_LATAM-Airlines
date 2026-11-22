@@ -1,1 +1,8 @@
-pandas
+# Aplicativo web
+Flask==3.1.3
+# Pruebas
+pytest==9.2.0
+# Gráficos del benchmark (solo dibuja; ningún algoritmo lo usa)
+matplotlib==3.11.2
+# Los scripts del Hito 1 (scripts/) usan pandas; el aplicativo no lo necesita.
+# pandas

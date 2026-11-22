@@ -1,0 +1,6 @@
+max_escalas,K,pares,dp_ms_por_par,backtracking_ms_por_par,backtracking_nodos_promedio,pares_con_ruta,coinciden,complejidad_dp,ns_por_operacion_dp,complejidad_backtracking
+0,1,15,0.0363,31.0805,0.0,0,15/15,K·(V + E),0.951,O(Δ^(L+1)) peor caso
+1,2,15,0.5089,30.0432,0.2,1,15/15,K·(V + E),6.664,O(Δ^(L+1)) peor caso
+2,3,15,3.3045,29.2938,1.0,2,15/15,K·(V + E),28.849,O(Δ^(L+1)) peor caso
+3,4,15,11.7886,30.4972,14.5,9,15/15,K·(V + E),77.187,O(Δ^(L+1)) peor caso
+4,5,15,19.9111,34.2867,68.2,13,15/15,K·(V + E),104.295,O(Δ^(L+1)) peor caso

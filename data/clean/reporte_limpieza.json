@@ -1,0 +1,38 @@
+{
+  "aeropuertos_leidos": 3147,
+  "aeropuertos_validos": 3147,
+  "filas_rutas_leidas": 63669,
+  "filas_rutas_validas": 63669,
+  "filas_con_escala": 11,
+  "pares_unicos_con_autolazos": 35050,
+  "autolazos": [
+    "PKN"
+  ],
+  "aeropuertos_aislados": [
+    "AKI",
+    "CND",
+    "FMI",
+    "GIL",
+    "ISE",
+    "KDU",
+    "KFS",
+    "KZR",
+    "LPS",
+    "NOP",
+    "RJA",
+    "SPB",
+    "TIR",
+    "TKJ"
+  ],
+  "nodos": 3133,
+  "aristas": 35049,
+  "aristas_sin_inversa": 733,
+  "zonas_permitidas": [
+    "Africa",
+    "America",
+    "Asia",
+    "Australia",
+    "Europe",
+    "Pacific"
+  ]
+}
