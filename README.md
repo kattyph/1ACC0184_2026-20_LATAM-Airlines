@@ -89,8 +89,7 @@ Variables opcionales: `PORT` (puerto, por defecto 5000) y `APP_DEBUG=1` (modo de
 ├── benchmarks/             Scripts de medición, CSV, gráficos PNG y datos de la máquina
 ├── data/                   raw/ (copia de la base), clean/ (dataset limpio), resultados/
 ├── dataset/                Dataset del Hito 1 (extracción por partes)
-├── scripts/                Scripts del Hito 1 (usan pandas; no los necesita el aplicativo)
-└── docs/                   Notas técnicas para el informe
+└── scripts/                Scripts del Hito 1 (usan pandas; no los necesita el aplicativo)
 ```
 
 ## Técnicas implementadas
